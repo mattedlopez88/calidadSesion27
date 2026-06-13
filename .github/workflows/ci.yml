@@ -1,0 +1,82 @@
+name: CI - Metricas de Calidad
+
+# Pipeline de integracion continua para el proyecto Java "Sistema de Puntuacion de Juego".
+# Etapas: construccion -> pruebas unitarias -> generacion de metricas (JaCoCo, Checkstyle, PMD, SpotBugs).
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+defaults:
+  run:
+    # El proyecto Maven vive en este subdirectorio del repositorio.
+    working-directory: configuracion-githubactions
+
+jobs:
+  build-and-analyze:
+    name: Construccion, Pruebas y Metricas
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout del codigo
+        uses: actions/checkout@v4
+
+      - name: Configurar JDK 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      # --- ETAPA 1: Construccion del proyecto ---
+      - name: Construccion (mvn clean install)
+        run: mvn -B clean install -DskipTests
+
+      # --- ETAPA 2: Ejecucion de pruebas unitarias ---
+      - name: Pruebas unitarias (mvn test)
+        run: mvn -B test
+
+      # --- ETAPA 3: Generacion de metricas de calidad ---
+      - name: Cobertura de codigo - JaCoCo
+        run: mvn -B jacoco:report
+
+      - name: Estilo de codigo - Checkstyle
+        run: mvn -B checkstyle:checkstyle
+
+      - name: Analisis estatico - PMD
+        run: mvn -B pmd:pmd pmd:cpd
+
+      - name: Analisis estatico - SpotBugs
+        run: mvn -B com.github.spotbugs:spotbugs-maven-plugin:spotbugs
+
+      # --- ETAPA 4: Verificacion agregada (no detiene el pipeline) ---
+      - name: Verify agregado (umbral de cobertura + checks)
+        run: mvn -B verify
+        continue-on-error: true
+
+      # --- Publicacion de reportes como artefactos descargables ---
+      - name: Publicar reportes de metricas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reportes-calidad
+          path: |
+            configuracion-githubactions/target/site/jacoco/
+            configuracion-githubactions/target/checkstyle-result.xml
+            configuracion-githubactions/target/site/checkstyle.html
+            configuracion-githubactions/target/pmd.xml
+            configuracion-githubactions/target/site/pmd.html
+            configuracion-githubactions/target/spotbugsXml.xml
+            configuracion-githubactions/target/surefire-reports/
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Resumen en el job
+        if: always()
+        run: |
+          echo "## Pipeline de Metricas de Calidad" >> "$GITHUB_STEP_SUMMARY"
+          echo "Reportes generados: JaCoCo, Checkstyle, PMD y SpotBugs." >> "$GITHUB_STEP_SUMMARY"
+          echo "Descargue el artefacto **reportes-calidad** para revisar el detalle." >> "$GITHUB_STEP_SUMMARY"

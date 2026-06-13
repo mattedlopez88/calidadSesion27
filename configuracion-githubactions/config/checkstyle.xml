@@ -1,0 +1,56 @@
+<?xml version="1.0"?>
+<!DOCTYPE module PUBLIC
+    "-//Checkstyle//DTD Checkstyle Configuration 1.3//EN"
+    "https://checkstyle.org/dtds/configuration_1_3.dtd">
+
+<!--
+  Configuracion de Checkstyle para el proyecto "Sistema de Puntuacion de Juego".
+  Basada en un subconjunto de las reglas de Sun/Google, ajustada para fines
+  academicos (deteccion de problemas de estilo comunes).
+-->
+<module name="Checker">
+    <property name="charset" value="UTF-8"/>
+    <property name="severity" value="warning"/>
+    <property name="fileExtensions" value="java"/>
+
+    <!-- Lineas demasiado largas -->
+    <module name="LineLength">
+        <property name="max" value="100"/>
+        <property name="ignorePattern" value="^package.*|^import.*|a href|href|http://|https://"/>
+    </module>
+
+    <module name="TreeWalker">
+        <!-- Javadoc obligatorio en metodos y tipos publicos -->
+        <module name="JavadocType"/>
+        <module name="MissingJavadocMethod">
+            <property name="scope" value="public"/>
+        </module>
+
+        <!-- Convenciones de nombres -->
+        <module name="MemberName"/>
+        <module name="LocalVariableName"/>
+        <module name="MethodName"/>
+        <module name="ParameterName"/>
+        <module name="TypeName"/>
+        <module name="ConstantName"/>
+
+        <!-- Llaves y bloques -->
+        <module name="NeedBraces"/>
+        <module name="LeftCurly"/>
+        <module name="RightCurly"/>
+        <module name="EmptyBlock"/>
+
+        <!-- Espacios en blanco -->
+        <module name="WhitespaceAround"/>
+        <module name="MethodParamPad"/>
+
+        <!-- Buenas practicas -->
+        <module name="MagicNumber"/>
+        <module name="EqualsHashCode"/>
+        <module name="StringLiteralEquality"/>
+        <module name="FinalClass"/>
+        <module name="UnusedImports"/>
+        <module name="RedundantImport"/>
+        <module name="OneStatementPerLine"/>
+    </module>
+</module>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<checkstyle version="10.21.4">
+<file name="/Users/matias/Documents/UDLA8/calidad/configuracion-githubactions/src/main/java/com/udla/calidad/TableroPuntuacion.java">
+</file>
+<file name="/Users/matias/Documents/UDLA8/calidad/configuracion-githubactions/src/main/java/com/udla/calidad/App.java">
+</file>
+<file name="/Users/matias/Documents/UDLA8/calidad/configuracion-githubactions/src/main/java/com/udla/calidad/Jugador.java">
+</file>
+<file name="/Users/matias/Documents/UDLA8/calidad/configuracion-githubactions/src/main/java/com/udla/calidad/CalculadoraPuntaje.java">
+</file>
+</checkstyle>

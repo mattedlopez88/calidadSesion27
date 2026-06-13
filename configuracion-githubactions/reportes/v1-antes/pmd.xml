@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pmd xmlns="http://pmd.sourceforge.net/report/2.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://pmd.sourceforge.net/report/2.0.0 https://pmd.github.io/schema/report_2_0_0.xsd" version="7.7.0" timestamp="2026-06-12T22:53:25.308">
+<file name="/Users/matias/Documents/UDLA8/calidad/configuracion-githubactions/src/main/java/com/udla/calidad/Jugador.java">
+<violation beginline="24" endline="24" begincolumn="20" endcolumn="26" rule="OverrideBothEqualsAndHashcode" ruleset="Error Prone" package="com.udla.calidad" class="Jugador" method="equals" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_errorprone.html#overridebothequalsandhashcode" priority="3">
+Ensure you override both equals() and hashCode()
+</violation>
+</file>
+</pmd>
